@@ -7,14 +7,6 @@ export const Card = styled.div`
   text-decoration: none;
   color: inherit;
   transition: background ${({ theme }) => theme.transitions.fast};
-
-  // &:hover {
-  //   background: ${({ theme }) => theme.colors.surfaceHover};
-  // }
-
-  // &:active {
-  //   background: ${({ theme }) => theme.colors.surfaceActive};
-  // }
 `;
 
 export const CoverWrapper = styled.div`
