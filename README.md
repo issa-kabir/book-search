@@ -25,6 +25,7 @@ A fast, accessible book search app built with React 19, TypeScript, and Redux To
 | Data fetching | RTK Query (`createApi`) |
 | Styling | styled-components 6 |
 | Linting | ESLint 9 + typescript-eslint 8 |
+| Testing | Vitest 4 + Testing Library + happy-dom |
 
 ## Project Structure
 
@@ -58,12 +59,28 @@ src/
 ### Install & run
 
 ```bash
-npm install
-npm run dev
+npm install         # install all the dependencies
+npm run dev         # Run the application locally
+npm test            # Run all unit tests once
 ```
 
 The app will be available at `http://localhost:5173`.
 
+## Testing
+
+Tests live alongside each file as `*.test.ts(x)` and cover every layer of the app:
+
+| File | What is tested |
+|---|---|
+| `App.test.tsx` | Root component — debounce gating, `hasQuery` prop |
+| `SearchBar/SearchBar.test.tsx` | Input, clear button, dropdown open/close, keyboard |
+| `SearchResults/SearchResults.test.tsx` | Loading, error, empty, and results states |
+| `SkeletonResults/SkeletonResults.test.tsx` | Row count, staggered animation delays |
+| `BookCard/BookCard.test.tsx` | Cover, meta, Amazon link, fallback states |
+| `store/searchSlice.test.ts` | Reducer actions and initial state |
+| `store/booksApi.test.ts` | URL construction, field list, response parsing |
+| `hooks/useAppStore.test.tsx` | Typed dispatch and selector hooks |
+| `hooks/useDebounce.test.ts` | Timing, debounce reset, generic types |
 
 ## How Search Works
 
